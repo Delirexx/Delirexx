@@ -1,5 +1,4 @@
-## Hi there 👋
-
+Olá, Mundo!
 <!--
 **Delirexx/Delirexx** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
