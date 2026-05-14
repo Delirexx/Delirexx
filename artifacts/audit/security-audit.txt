@@ -1,0 +1,9 @@
+Portimpex Storage Care - relatório de auditoria local
+Data/hora: 2026-05-13T14:18:50Z
+Commit SHA: relatório local gerado antes do commit final; o CI registra o SHA definitivo automaticamente.
+Resultado de build: não executado localmente; ambiente Linux sem dotnet SDK instalado.
+Resultado dos testes: não executado localmente; ambiente Linux sem dotnet SDK instalado.
+Pacotes vulneráveis: verificação local não executada por ausência do dotnet SDK.
+Pacotes obsoletos: verificação local não executada por ausência do dotnet SDK.
+Observações de análise estática: varredura ripgrep local para pendência crítica/segredos não encontrou ocorrências.
+Status final: pendente de validação automática no GitHub Actions windows-latest configurado neste repositório.

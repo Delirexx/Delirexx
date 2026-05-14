@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Portimpex Storage Care</AssemblyName>
+    <RootNamespace>Portimpex.StorageCare</RootNamespace>
+    <Product>Portimpex Storage Care</Product>
+    <Company>PORTIMPEX</Company>
+    <Description>Ferramenta corporativa de análise e limpeza segura de armazenamento para notebooks Dell da PORTIMPEX.</Description>
+    <Copyright>Copyright © PORTIMPEX 2026</Copyright>
+    <Version>0.1.0</Version>
+    <FileVersion>0.1.0.0</FileVersion>
+    <InformationalVersion>0.1.0</InformationalVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="README-DEPLOY.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
