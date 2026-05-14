@@ -1,0 +1,94 @@
+name: Build Windows
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-test-audit-publish:
+    name: Build, testes, auditoria e publish win-x64
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Preparar diretórios de auditoria
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artifacts/audit | Out-Null
+          "Portimpex Storage Care - relatório de auditoria" | Out-File artifacts/audit/security-audit.txt -Encoding utf8
+          "Data/hora: $(Get-Date -Format o)" | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append
+          "Commit SHA: $env:GITHUB_SHA" | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build Release
+        run: dotnet build -c Release --no-restore
+
+      - name: Testes automatizados
+        run: dotnet test -c Release --no-build --logger "trx;LogFileName=test-results.trx"
+
+      - name: Auditoria de pacotes vulneráveis
+        shell: pwsh
+        run: |
+          "== Pacotes vulneráveis ==" | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append
+          dotnet list package --vulnerable --include-transitive 2>&1 | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append
+
+      - name: Auditoria de pacotes obsoletos
+        shell: pwsh
+        run: |
+          "== Pacotes obsoletos ==" | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append
+          dotnet list package --deprecated 2>&1 | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append
+
+      - name: Análise de formatação
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          "== dotnet format --verify-no-changes ==" | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append
+          dotnet format --verify-no-changes --verbosity minimal 2>&1 | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append
+
+      - name: Varredura básica de segredos e pendência crítica
+        shell: pwsh
+        run: |
+          "== Varredura básica de segredos/pendência crítica ==" | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append
+          $files = Get-ChildItem -Recurse -File -Include *.cs,*.xaml,*.ps1,*.yml,*.yaml,*.md | Where-Object { $_.FullName -notmatch '\\(bin|obj|artifacts)\\' }
+          $pattern = ("TO"+"DO CRITICO") + "|" + ("TO"+"DO CRÍTICO") + "|password\s*=|api[_-]?key\s*=|secret\s*="
+          $matches = Select-String -Path $files.FullName -Pattern $pattern -CaseSensitive:$false
+          if ($matches) { $matches | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append; exit 1 }
+          "Nenhum segredo ou pendência crítica encontrado pela varredura básica." | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append
+
+      - name: Publicar Windows x64 self-contained single-file
+        shell: pwsh
+        run: ./scripts/publish-win-x64.ps1
+
+      - name: Finalizar relatório de auditoria
+        shell: pwsh
+        run: |
+          "Resultado de build: sucesso" | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append
+          "Resultado dos testes: sucesso" | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append
+          "Status final: pacote gerado e auditoria concluída." | Tee-Object -FilePath artifacts/audit/security-audit.txt -Append
+          Get-Content artifacts/audit/security-audit.txt | Out-String | Add-Content $env:GITHUB_STEP_SUMMARY
+
+      - name: Anexar relatório de auditoria ao pacote
+        shell: pwsh
+        run: |
+          Copy-Item artifacts/audit/security-audit.txt artifacts/package/Portimpex-Storage-Care-win-x64/security-audit.txt -Force
+          Compress-Archive -Path artifacts/package/Portimpex-Storage-Care-win-x64/* -DestinationPath artifacts/package/Portimpex-Storage-Care-win-x64.zip -Force
+
+      - name: Upload do artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: Portimpex-Storage-Care-win-x64
+          path: artifacts/package/Portimpex-Storage-Care-win-x64.zip
+          if-no-files-found: error

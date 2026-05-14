@@ -1,0 +1,38 @@
+<Window x:Class="Portimpex.StorageCare.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Portimpex Storage Care" Height="780" Width="1180" MinHeight="680" MinWidth="980" Background="{StaticResource DarkBackground}">
+  <Window.Resources>
+    <Style TargetType="Button"><Setter Property="Margin" Value="6"/><Setter Property="Padding" Value="14,9"/><Setter Property="Foreground" Value="#F4F7FA"/><Setter Property="Background" Value="#37699C"/><Setter Property="BorderBrush" Value="#1E3550"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#F4F7FA"/></Style>
+  </Window.Resources>
+  <Grid Margin="18">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="140"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="#1E3550" CornerRadius="14" Padding="18">
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="90"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Border Width="72" Height="72" CornerRadius="12" Background="#050505" BorderBrush="#EF3038" BorderThickness="2"><TextBlock Text="P" Foreground="#F4F7FA" FontSize="38" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="Portimpex Storage Care" FontSize="32" FontWeight="Bold"/><TextBlock Text="Análise e limpeza segura de armazenamento" FontSize="16" Foreground="#D8DEE8"/><TextBlock Text="Arquivos do OneDrive são protegidos e nunca serão modificados." Margin="0,10,0,0" Foreground="#F4F7FA" FontWeight="SemiBold"/></StackPanel>
+        <StackPanel Grid.Column="2" VerticalAlignment="Center"><TextBlock Text="Disco C:" FontWeight="Bold" FontSize="16"/><TextBlock Text="{Binding DiskSummary.TotalText, StringFormat={}Total: {0}}"/><TextBlock Text="{Binding DiskSummary.UsedText, StringFormat={}Usado: {0}}"/><TextBlock Text="{Binding DiskSummary.FreeText, StringFormat={}Livre: {0}}"/><TextBlock Text="{Binding DiskSummary.UsedPercentText, StringFormat={}Utilizado: {0}}"/></StackPanel>
+      </Grid>
+    </Border>
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,14,0,12">
+      <Button Content="Analisar armazenamento" Command="{Binding AnalyzeCommand}"/>
+      <Button Content="Limpar itens seguros" Command="{Binding CleanupCommand}" Background="#EF3038"/>
+      <Button Content="Gerar relatório" Command="{Binding ReportCommand}"/>
+      <Button Content="Exportar log" Command="{Binding ExportLogCommand}"/>
+      <Button Content="Cancelar operação" Command="{Binding CancelCommand}" Background="#1E3550"/>
+      <TextBlock Text="{Binding ElevationMessage}" VerticalAlignment="Center" Margin="18,0,0,0" Foreground="#D8DEE8"/>
+    </StackPanel>
+    <DataGrid Grid.Row="2" ItemsSource="{Binding Results}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="False" Background="#F4F7FA" Foreground="#050505" GridLinesVisibility="Horizontal">
+      <DataGrid.Columns>
+        <DataGridCheckBoxColumn Binding="{Binding Selected}" Header="Selecionado" Width="90"/>
+        <DataGridTextColumn Binding="{Binding Category}" Header="Categoria" Width="130" IsReadOnly="True"/>
+        <DataGridTextColumn Binding="{Binding Subcategory}" Header="Subcategoria" Width="160" IsReadOnly="True"/>
+        <DataGridTextColumn Binding="{Binding Path}" Header="Caminho" Width="*" IsReadOnly="True"/>
+        <DataGridTextColumn Binding="{Binding SizeText}" Header="Tamanho estimado" Width="130" IsReadOnly="True"/>
+        <DataGridTextColumn Binding="{Binding FileCount}" Header="Arquivos" Width="80" IsReadOnly="True"/>
+        <DataGridTextColumn Binding="{Binding RiskLevel}" Header="Risco" Width="120" IsReadOnly="True"/>
+        <DataGridCheckBoxColumn Binding="{Binding CanCleanAutomatically}" Header="Pode limpar" Width="95" IsReadOnly="True"/>
+      </DataGrid.Columns>
+    </DataGrid>
+    <Border Grid.Row="3" Background="#1E3550" CornerRadius="10" Padding="10" Margin="0,12,0,0"><TextBox Text="{Binding LogText}" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="#050505" Foreground="#F4F7FA" BorderBrush="#37699C"/></Border>
+    <StackPanel Grid.Row="4" Margin="0,10,0,0"><ProgressBar Value="{Binding Progress}" Height="16" Maximum="100"/><TextBlock Text="made by Murilo Lira" HorizontalAlignment="Right" Margin="0,8,0,0" Foreground="#D8DEE8"/></StackPanel>
+  </Grid>
+</Window>
