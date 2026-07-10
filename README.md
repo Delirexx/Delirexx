@@ -1,15 +1,15 @@
-Olá, Mundo!
-<!--
-**Delirexx/Delirexx** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+       ....                           ..    .                                                      
+   .xH888888Hx.                 x .d88"    @88>                                                    
+ .H8888888888888:                5888R     %8P      .u    .                 uL   ..      uL   ..   
+ 888*"""?""*88888X        .u     '888R      .     .d88B :@8c       .u     .@88b  @88R  .@88b  @88R 
+'f     d8x.   ^%88k    ud8888.    888R    .@88u  ="8888f8888r   ud8888.  '"Y888k/"*P  '"Y888k/"*P  
+'>    <88888X   '?8  :888'8888.   888R   ''888E`   4888>'88"  :888'8888.    Y888L        Y888L     
+ `:..:`888888>    8> d888 '88%"   888R     888E    4888> '    d888 '88%"     8888         8888     
+        `"*88     X  8888.+"      888R     888E    4888>      8888.+"        `888N        `888N    
+   .xHHhx.."      !  8888L        888R     888E   .d888L .+   8888L       .u./"888&    .u./"888&   
+  X88888888hx. ..!   '8888c. .+  .888B .   888&   ^"8888*"    '8888c. .+ d888" Y888*" d888" Y888*" 
+ !   "*888888888"     "88888%    ^*888%    R888"     "Y"       "88888%   ` "Y   Y"    ` "Y   Y"    
+        ^"***"`         "YP'       "%       ""                   "YP'                              
+                                                                                                   
+                                                                                                   
+                                                                                                   
